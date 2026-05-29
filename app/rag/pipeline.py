@@ -114,4 +114,6 @@ def _call_ollama(system: str, query: str, history: list[dict], settings) -> str:
         messages=messages,
         options={"num_predict": 512},
     )
-    return response["message"]["content"]
+    # SDK >= 0.1.0 returns an object; older versions returned a dict
+    msg = response.message if hasattr(response, "message") else response["message"]
+    return msg.content if hasattr(msg, "content") else msg["content"]

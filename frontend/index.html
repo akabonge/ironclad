@@ -171,7 +171,7 @@
 <!-- CHAT WINDOW -->
 <div id="chat-window">
   <div class="chat-header">
-    <div class="chat-avatar">⚙️</div>
+    <div class="chat-avatar" id="chat-avatar">⚙️</div>
     <div class="chat-header-info">
       <h3>Rex</h3>
       <div class="chat-header-status">
@@ -179,11 +179,13 @@
         <p class="sans">AI Dispatcher · Ironclad Home Services</p>
       </div>
     </div>
+    <button id="mute-btn" onclick="toggleMute()" title="Mute voice">🔊</button>
     <button id="chat-close" onclick="toggleChat()">✕</button>
   </div>
   <div id="chat-messages"></div>
   <div id="chat-input-row">
     <textarea id="chat-input" placeholder="Describe your issue — Rex will get it scheduled." rows="1"></textarea>
+    <button id="mic-btn" onclick="toggleMic()" title="Speak to Rex" style="display:none">🎙️</button>
     <button id="chat-send" onclick="sendMessage()">➤</button>
   </div>
 </div>

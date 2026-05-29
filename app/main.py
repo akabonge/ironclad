@@ -25,7 +25,7 @@ app.add_middleware(
 app.include_router(router, prefix="/api")
 
 _frontend = Path(__file__).parent.parent / "frontend"
-app.mount("/static", StaticFiles(directory=str(_frontend)), name="static")
+app.mount("/static", StaticFiles(directory=str(_frontend / "static")), name="static")
 
 
 @app.get("/")

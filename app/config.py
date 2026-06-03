@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     max_retrieved_chunks: int = 5
     max_history_messages: int = 10
+    admin_key: str = "demo"
 
     class Config:
         env_file = str(_ENV_FILE)
